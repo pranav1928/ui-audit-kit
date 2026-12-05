@@ -1,10 +1,23 @@
 # UI Audit Kit
 
-A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.0 is available on [npm](https://www.npmjs.com/package/ui-audit-kit). Version 0.3.1 prepares a corrected CLI entry point.
+A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.2 is available on [npm](https://www.npmjs.com/package/ui-audit-kit).
 
 ## Quick start
 
 Requires Node.js 22+.
+
+From a separate project directory:
+
+```sh
+npm install ui-audit-kit
+npx playwright install chromium
+npx ui-audit-kit --help
+npx ui-audit-kit https://example.com --out reports
+```
+
+On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution is disabled. Inside the toolkit source checkout, use `npm run audit` rather than `npx ui-audit-kit`.
+
+For source development:
 
 ```sh
 git clone https://github.com/pranav1928/ui-audit-kit.git
@@ -29,7 +42,7 @@ Outputs JSON and self-contained HTML reports. Exit codes: 0 no findings, 1 findi
 ## Programmatic use
 
 ```js
-import { auditPage } from './src/audit.mjs';
+import { auditPage } from 'ui-audit-kit';
 const findings = await auditPage(page, [375, 768]);
 ```
 
@@ -38,7 +51,7 @@ The supplied Playwright page must already be loaded. The function changes its vi
 ## Configured interaction checks
 
 ```js
-import { auditInteractions } from './src/interactions.mjs';
+import { auditInteractions } from 'ui-audit-kit/interactions';
 const results = await auditInteractions(page, [
   { action: 'click', selector: '#open-time-picker' },
   { action: 'fill', selector: '#start-time', value: '09:30' }
@@ -47,9 +60,9 @@ const results = await auditInteractions(page, [
 
 Supported actions: click, fill, select and focus. Each step must match one visible element. Steps run sequentially on the same page; viewport changes can affect subsequent steps. Use only authorized disposable test environments because clicks and input changes may trigger application side effects. The library does not guarantee that interactions are non-mutating. See `node examples/time-picker.mjs`.
 
-## Release preparation
+## Release notes
 
-Run `npm run pack:check` to inspect package contents. Version 0.3.0 is published. Its npm CLI entry was removed during publication; use the source checkout instructions above until the corrected release is verified.
+Version 0.3.2 includes a corrected CLI entry point. Installation and CLI help were verified in a separate Windows project directory. Run `npm run pack:check` in the source checkout to inspect package contents.
 
 ## Limitations
 
