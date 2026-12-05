@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/pranav1928/ui-audit-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/pranav1928/ui-audit-kit/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/ui-audit-kit)](https://www.npmjs.com/package/ui-audit-kit) [![npm downloads](https://img.shields.io/npm/dm/ui-audit-kit)](https://www.npmjs.com/package/ui-audit-kit)
 
-A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.2 is available on [npm](https://www.npmjs.com/package/ui-audit-kit).
+A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. See [npm](https://www.npmjs.com/package/ui-audit-kit) for the latest published version.
 
 ## Quick start
 
@@ -31,13 +31,13 @@ npm run audit -- https://example.com --widths 375,768,1440 --out reports
 
 Only audit websites you own or have permission to test. Reports contain the target origin and path, selectors and rule descriptions; do not commit confidential reports.
 
-## Local dashboard (development preview)
+## Local dashboard (v0.4.0)
 
-From the source checkout, run `npm run dashboard` and open http://127.0.0.1:4173. Start your own demo or development website separately. The dashboard supports localhost targets only, and blocks external resources, so externally hosted fonts, images or APIs may not render. It provides viewport selection, screenshot previews, filters, suggested fixes and report downloads. Do not expose the dashboard to a network or use it as a hosted multi-user service. Audit trusted local pages only. The published npm v0.3.2 does not include this dashboard.
+From the source checkout, run `npm run dashboard` and open http://127.0.0.1:4173. Start your own demo or development website separately. The dashboard supports localhost targets only, and blocks external resources, so externally hosted fonts, images or APIs may not render. It provides viewport selection, screenshot previews, filters, suggested fixes and report downloads. Do not expose the dashboard to a network or use it as a hosted multi-user service. Audit trusted local pages only. For npm installations of v0.4.0 or later, run `npx ui-audit-dashboard` from a separate project directory (or `npx.cmd ui-audit-dashboard` on Windows PowerShell). The older npm v0.3.2 does not include the dashboard.
 
 ## Reproducible demo
 
-From the repository root, serve the synthetic example using `npx http-server examples -a 127.0.0.1 -p 8080` and audit `http://localhost:8080/responsive-form.html`. The fixture deliberately includes oversize form fields, missing labels and clipped text. Use the CLI or the local dashboard development preview.
+From the repository root, serve the synthetic example using `npx http-server examples -a 127.0.0.1 -p 8080` and audit `http://localhost:8080/responsive-form.html`. The fixture deliberately includes oversize form fields, missing labels and clipped text. Use the CLI or the local dashboard.
 
 ## Contributing
 
