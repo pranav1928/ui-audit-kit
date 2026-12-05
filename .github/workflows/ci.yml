@@ -21,3 +21,9 @@ jobs:
           temp=$(mktemp -d)
           npm install --prefix "$temp" "$PWD/$archive"
           "$temp/node_modules/.bin/ui-audit-kit" --help
+          test -x "$temp/node_modules/.bin/ui-audit-dashboard"
+          PORT=4178 "$temp/node_modules/.bin/ui-audit-dashboard" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4178/ > "$temp/dashboard.html"
+          grep -q 'Start a new audit' "$temp/dashboard.html"
