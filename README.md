@@ -1,6 +1,6 @@
 # UI Audit Kit
 
-A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.0 is an unpublished development version.
+A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.0 is available on [npm](https://www.npmjs.com/package/ui-audit-kit). Version 0.3.1 prepares a corrected CLI entry point.
 
 ## Quick start
 
@@ -49,7 +49,7 @@ Supported actions: click, fill, select and focus. Each step must match one visib
 
 ## Release preparation
 
-Run `npm run pack:check` to inspect package contents. The package remains private until a maintainer approves publication and verifies package name availability.
+Run `npm run pack:check` to inspect package contents. Version 0.3.0 is published. Its npm CLI entry was removed during publication; use the source checkout instructions above until the corrected release is verified.
 
 ## Limitations
 
@@ -57,7 +57,7 @@ Heuristics can yield false positives and false negatives. This is not accessibil
 
 ## Development
 
-Run npm test after installing Chromium. See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs browser tests on GitHub Actions. The npm package is intentionally private until release readiness is reviewed.
+Run npm test after installing Chromium. See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs browser tests on GitHub Actions. CI also verifies installation and invocation of the packaged CLI.
 
 ## License
 
