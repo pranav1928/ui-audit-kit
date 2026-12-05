@@ -1,40 +1,47 @@
 # UI Audit Kit
 
-An early-stage, MIT-licensed Playwright toolkit for finding responsive layout defects in web applications.
+A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.2.0 is an unpublished development version.
 
 ## Quick start
 
-Requires Node.js 22 or newer.
+Requires Node.js 22+.
 
 ```sh
 git clone https://github.com/pranav1928/ui-audit-kit.git
 cd ui-audit-kit
 npm install
 npx playwright install chromium
-npm run audit -- https://example.com
+npm run audit -- https://example.com --widths 375,768,1440 --out reports
 ```
 
-Audit only websites you own or have permission to test. The CLI opens the page and checks widths of 375, 768 and 1440 pixels. Findings are saved to `audit-report.json`. Exit code 1 indicates findings or an execution failure; 2 indicates a missing URL.
+Only audit websites you own or have permission to test. Reports contain the target origin and path, selectors and rule descriptions; do not commit confidential reports.
 
-## Current checks
+## Checks
 
 - Horizontal page overflow
-- Interactive controls outside the viewport
-- Small interactive target candidates at mobile widths
+- Interactive controls outside viewport or form
+- Small interactive targets at mobile widths
+- Missing form label candidates
+- Clipped text in buttons, labels and elements marked with data-audit-text
 
-These are heuristic checks, not a WCAG compliance certification. Intentional offscreen elements may trigger false positives. The tool does not currently interact with menus, authenticate, scan multiple pages, or audit date picker behavior.
+Outputs JSON and self-contained HTML reports. Exit codes: 0 no findings, 1 findings, 2 usage or execution error. Viewports must be integers from 240 to 3840 CSS pixels.
+
+## Programmatic use
+
+```js
+import { auditPage } from './src/audit.mjs';
+const findings = await auditPage(page, [375, 768]);
+```
+
+The supplied Playwright page must already be loaded. The function changes its viewport.
+
+## Limitations
+
+Heuristics can yield false positives and false negatives. This is not accessibility certification. The tool checks rendered DOM geometry, not interaction flows, cross-browser behavior, nested frames or shadow DOM. Native date/time picker internals are not audited. Only the initial page is scanned; authenticated navigation is not built into the CLI.
 
 ## Development
 
-```sh
-npm test
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Automated browser tests are configured in GitHub Actions. This is an initial development version, not yet published to npm.
-
-## Roadmap
-
-Improve element identification and false-positive handling; add configurable viewport sizes, form checks, text clipping and HTML reports; publish a package after verification.
+Run npm test after installing Chromium. See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs browser tests on GitHub Actions. The npm package is intentionally private until release readiness is reviewed.
 
 ## License
 
