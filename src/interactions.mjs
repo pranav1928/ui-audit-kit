@@ -1,9 +1,9 @@
 import { auditPage } from './audit.mjs';
 
 /**
- * Run explicitly configured, non-submitting UI interactions on a loaded page.
+ * Run explicitly configured UI interactions on a loaded page.
  * Each step operates on a unique visible locator. Only use disposable test data.
- * The caller is responsible for page state and authorization.
+ * The caller is responsible for page state and authorization. Actions may submit data or change application state.
  */
 export async function auditInteractions(page, steps, widths = [375, 768, 1440]) {
   if (!Array.isArray(steps) || !steps.length) throw new Error('At least one interaction is required');
