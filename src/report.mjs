@@ -1,0 +1,5 @@
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+export function renderReport({ url, findings }) {
+  const rows = findings.map(f => '<tr><td>'+escape(f.width)+'</td><td>'+escape(f.rule)+'</td><td><code>'+escape(f.element)+'</code></td><td>'+escape(f.detail)+'</td></tr>').join('');
+  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UI Audit Kit Report</title><style>body{font:16px system-ui;max-width:1100px;margin:32px auto;padding:0 16px;color:#172033}table{border-collapse:collapse;width:100%}th,td{padding:12px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}th{background:#eee}.table{overflow:auto}</style><h1>UI Audit Kit Report</h1><p>Target: '+escape(url)+'</p><p>'+findings.length+' heuristic findings. Review manually before treating as defects.</p><div class="table"><table><thead><tr><th>Width (px)</th><th>Rule</th><th>Element</th><th>Detail</th></tr></thead><tbody>'+rows+'</tbody></table></div></html>';
+}
