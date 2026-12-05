@@ -28,7 +28,8 @@
   "scripts": {
     "test": "node --test",
     "audit": "node src/cli.mjs",
-    "pack:check": "npm pack --dry-run"
+    "pack:check": "npm pack --dry-run",
+    "dashboard": "node src/dashboard-start.mjs"
   },
   "dependencies": {
     "playwright": "^1.51.1"
