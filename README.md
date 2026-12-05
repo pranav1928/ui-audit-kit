@@ -1,6 +1,6 @@
 # UI Audit Kit
 
-A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.2.0 is an unpublished development version.
+A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.0 is an unpublished development version.
 
 ## Quick start
 
@@ -35,9 +35,25 @@ const findings = await auditPage(page, [375, 768]);
 
 The supplied Playwright page must already be loaded. The function changes its viewport.
 
+## Configured interaction checks
+
+```js
+import { auditInteractions } from './src/interactions.mjs';
+const results = await auditInteractions(page, [
+  { action: 'click', selector: '#open-time-picker' },
+  { action: 'fill', selector: '#start-time', value: '09:30' }
+], [375, 768]);
+```
+
+Supported actions: click, fill, select and focus. Each step must match one visible element. Steps run sequentially on the same page; viewport changes can affect subsequent steps. Use only authorized disposable test environments because clicks and input changes may trigger application side effects. The library does not guarantee that interactions are non-mutating. See `node examples/time-picker.mjs`.
+
+## Release preparation
+
+Run `npm run pack:check` to inspect package contents. The package remains private until a maintainer approves publication and verifies package name availability.
+
 ## Limitations
 
-Heuristics can yield false positives and false negatives. This is not accessibility certification. The tool checks rendered DOM geometry, not interaction flows, cross-browser behavior, nested frames or shadow DOM. Native date/time picker internals are not audited. Only the initial page is scanned; authenticated navigation is not built into the CLI.
+Heuristics can yield false positives and false negatives. This is not accessibility certification. The tool checks rendered DOM geometry, not automatic discovery of interaction flows, cross-browser behavior, nested frames or shadow DOM. Native date/time picker internals are not audited. Only the initial page is scanned; authenticated navigation is not built into the CLI.
 
 ## Development
 
