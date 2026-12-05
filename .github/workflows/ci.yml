@@ -13,3 +13,5 @@ jobs:
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run pack:check
+      - run: node examples/time-picker.mjs
