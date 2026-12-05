@@ -15,3 +15,9 @@ jobs:
       - run: npm test
       - run: npm run pack:check
       - run: node examples/time-picker.mjs
+      - name: Verify installed CLI from packed artifact
+        run: |
+          archive=$(npm pack --silent)
+          temp=$(mktemp -d)
+          npm install --prefix "$temp" "$PWD/$archive"
+          "$temp/node_modules/.bin/ui-audit-kit" --help
