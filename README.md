@@ -1,5 +1,7 @@
 # UI Audit Kit
 
+[![Tests](https://github.com/pranav1928/ui-audit-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/pranav1928/ui-audit-kit/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/ui-audit-kit)](https://www.npmjs.com/package/ui-audit-kit) [![npm downloads](https://img.shields.io/npm/dm/ui-audit-kit)](https://www.npmjs.com/package/ui-audit-kit)
+
 A lightweight MIT-licensed Playwright toolkit for identifying responsive layout defects in web applications. Version 0.3.2 is available on [npm](https://www.npmjs.com/package/ui-audit-kit).
 
 ## Quick start
@@ -32,6 +34,14 @@ Only audit websites you own or have permission to test. Reports contain the targ
 ## Local dashboard (development preview)
 
 From the source checkout, run `npm run dashboard` and open http://127.0.0.1:4173. Start your own demo or development website separately. The dashboard supports localhost targets only, and blocks external resources, so externally hosted fonts, images or APIs may not render. It provides viewport selection, screenshot previews, filters, suggested fixes and report downloads. Do not expose the dashboard to a network or use it as a hosted multi-user service. Audit trusted local pages only. The published npm v0.3.2 does not include this dashboard.
+
+## Reproducible demo
+
+From the repository root, serve the synthetic example using `npx http-server examples -a 127.0.0.1 -p 8080` and audit `http://localhost:8080/responsive-form.html`. The fixture deliberately includes oversize form fields, missing labels and clipped text. Use the CLI or the local dashboard development preview.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [development roadmap](docs/roadmap.md) and [security policy](SECURITY.md). Reproducible reports of false positives and missed layout defects are particularly welcome.
 
 ## Checks
 
