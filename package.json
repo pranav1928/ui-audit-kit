@@ -1,6 +1,6 @@
 {
   "name": "ui-audit-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Responsive layout audit toolkit powered by Playwright",
   "type": "module",
@@ -11,7 +11,11 @@
   "bin": {
     "ui-audit-kit": "./src/cli.mjs"
   },
-  "exports": "./src/audit.mjs",
+  "exports": {
+    ".": "./src/audit.mjs",
+    "./interactions": "./src/interactions.mjs",
+    "./report": "./src/report.mjs"
+  },
   "files": [
     "src",
     "README.md",
@@ -23,7 +27,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "audit": "node src/cli.mjs"
+    "audit": "node src/cli.mjs",
+    "pack:check": "npm pack --dry-run"
   },
   "dependencies": {
     "playwright": "^1.51.1"
