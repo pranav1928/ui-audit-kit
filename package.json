@@ -1,7 +1,6 @@
 {
   "name": "ui-audit-kit",
-  "version": "0.3.0",
-  "private": true,
+  "version": "0.3.1",
   "description": "Responsive layout audit toolkit powered by Playwright",
   "type": "module",
   "license": "MIT",
@@ -9,7 +8,7 @@
     "node": ">=22"
   },
   "bin": {
-    "ui-audit-kit": "./src/cli.mjs"
+    "ui-audit-kit": "bin/ui-audit-kit.js"
   },
   "exports": {
     ".": "./src/audit.mjs",
@@ -17,6 +16,7 @@
     "./report": "./src/report.mjs"
   },
   "files": [
+    "bin",
     "src",
     "README.md",
     "LICENSE"
