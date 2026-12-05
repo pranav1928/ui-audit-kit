@@ -1,11 +1,25 @@
 {
   "name": "ui-audit-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "description": "Responsive layout audit toolkit powered by Playwright",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=22"
+  },
+  "bin": {
+    "ui-audit-kit": "./src/cli.mjs"
+  },
+  "exports": "./src/audit.mjs",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pranav1928/ui-audit-kit.git"
   },
   "scripts": {
     "test": "node --test",
